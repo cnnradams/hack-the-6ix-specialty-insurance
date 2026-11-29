@@ -14,7 +14,7 @@ class RecognizeImage():
         response = self.client.detect_labels(
             Image={'Bytes': image}, MaxLabels=1)
         if len(response['Labels']) == 0:
-            return "Unknown"
+            return "Unknown", 0, 0, 0, 0
         else:
             #max_conf = 0
             #ind = -1

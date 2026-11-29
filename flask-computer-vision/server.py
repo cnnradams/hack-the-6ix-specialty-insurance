@@ -18,7 +18,7 @@ SECRET_KEY = os.environ['SECRET_KEY']
 
 def draw_bounding_box(img_bytes, label, confidence, x, y, x_plus_w, y_plus_h):
     color = np.random.uniform(0, 255, size=(3,))
-    nparr = np.fromstring(img_bytes, np.uint8)
+    nparr = np.frombuffer(img_bytes, np.uint8)
     img_np = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
     print(x, y, x_plus_w, y_plus_h)
     if x == 0 and y == 0 and x_plus_w == 0 and y_plus_h == 0:
@@ -143,7 +143,7 @@ def get_image():
 @app.route('/post-image', methods=['GET', 'POST', 'OPTIONS'])
 def post_image():
     if request.method == 'OPTIONS':
-        return 200
+        return '', 200
     data = request.get_json(force=True)
     print(request.headers)
     token = data['token']
